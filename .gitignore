@@ -1,0 +1,13 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+data/
+web/node_modules/
+web/dist/
+# Ключи и сертификаты (копии в deploy/ssl/ не коммитить)
+deploy/ssl/*.pem
+deploy/ssl/*.crt
+deploy/ssl/*.key
+deploy/ssl/*.csr

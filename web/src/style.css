@@ -1,0 +1,44 @@
+:root {
+  --bg0: #0a0e14;
+  --bg1: #121a24;
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface2: rgba(255, 255, 255, 0.1);
+  --border: rgba(255, 255, 255, 0.12);
+  --text: #f2f5f9;
+  --muted: rgba(242, 245, 249, 0.62);
+  --accent: #3ee8b5;
+  --accent2: #7c6cff;
+  --danger: #ff6b8a;
+  --radius: 18px;
+  --font: 'DM Sans', system-ui, sans-serif;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: var(--font);
+  background: var(--bg0);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  padding: env(safe-area-inset-top, 12px) env(safe-area-inset-right, 16px)
+    env(safe-area-inset-bottom, 12px) env(safe-area-inset-left, 16px);
+}
+
+#app {
+  min-height: 100vh;
+}
+
+button {
+  font-family: inherit;
+}
