@@ -1,0 +1,40 @@
+# Порты на хосте (ваш `docker ps`):
+#   80, 443  — arkadium-nginx
+#   8000     — tg2max-api
+#   3000     — open-webui
+#
+# Этот стек публикует API только на 8001 → внутри контейнера 8000 (без пересечений).
+# HTTPS для finpsychilogical.ru: проксируйте с существующего nginx (arkadium) на host:8001
+#   proxy_pass http://172.17.0.1:8001;   # типичный адрес docker0 на Linux
+#   или подключите сервис к общей docker-сети и используйте имя сервиса.
+
+services:
+  ikeduc-api:
+    build: .
+    container_name: ikeduc-api
+    ports:
+      - "8001:8000"
+    environment:
+      DATABASE_PATH: /data/app.db
+    env_file:
+      - .env
+    volumes:
+      - ikeduc-data:/data
+    restart: unless-stopped
+
+  ikeduc-bot:
+    build: .
+    container_name: ikeduc-bot
+    command: ["python", "bot.py"]
+    environment:
+      DATABASE_PATH: /data/app.db
+    env_file:
+      - .env
+    volumes:
+      - ikeduc-data:/data
+    depends_on:
+      - ikeduc-api
+    restart: unless-stopped
+
+volumes:
+  ikeduc-data:
